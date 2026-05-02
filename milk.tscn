@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://0w0q6inxlxq7"]
+
+[ext_resource type="Texture2D" uid="uid://ch0eios7kfvsk" path="res://assets/sprites/Simple Milk and grass item.png" id="1_jsvp8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fst1a"]
+atlas = ExtResource("1_jsvp8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cw6f"]
+atlas = ExtResource("1_jsvp8")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3umbl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fst1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cw6f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=1316958475]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1063048078]
+sprite_frames = SubResource("SpriteFrames_3umbl")
+autoplay = "default"

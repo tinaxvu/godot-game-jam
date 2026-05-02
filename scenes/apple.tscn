@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://bmvpjpluxqp2a"]
+
+[ext_resource type="Texture2D" uid="uid://wkvo14sjhw34" path="res://assets/sprites/apple_jiggle_sheet.png" id="1_3ed3y"]
+[ext_resource type="Script" uid="uid://vy2l5os7depl" path="res://scripts/apple.gd" id="1_7vr8k"]
+[ext_resource type="AudioStream" uid="uid://bemiws7ffmkw1" path="res://assets/audio/20279__koops__apple_crunch_16.wav" id="3_3dmh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n78qv"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whgpf"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xniv1"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq6lu"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpjo0"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(64, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg8at"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(80, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6mdx"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(96, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej78e"]
+atlas = ExtResource("1_3ed3y")
+region = Rect2(112, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vdkf2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n78qv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whgpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xniv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq6lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpjo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg8at")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6mdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej78e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iedsf"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_3dmh2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pg1xk"]
+resource_name = "pickup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7wfc"]
+_data = {
+&"RESET": SubResource("Animation_3dmh2"),
+&"pickup": SubResource("Animation_pg1xk")
+}
+
+[node name="apple" type="Area2D" unique_id=520208193]
+collision_layer = 2
+script = ExtResource("1_7vr8k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=632773600]
+sprite_frames = SubResource("SpriteFrames_vdkf2")
+autoplay = "default"
+frame_progress = 0.9940968
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1898206824]
+position = Vector2(-1, 2)
+shape = SubResource("CircleShape2D_iedsf")
+
+[node name="pickup" type="AudioStreamPlayer2D" parent="." unique_id=1611651529]
+stream = ExtResource("3_3dmh2")
+bus = &"apple"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1346803179]
+root_node = NodePath("../pickup")
+libraries/ = SubResource("AnimationLibrary_a7wfc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
